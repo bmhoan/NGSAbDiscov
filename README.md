@@ -60,8 +60,7 @@ The main outputs are:
 
 The project S3 inventory checked on December 10, 2026, listed MiSeq 121 as the
 newest run. The completed VHH analysis covered 54 samples and 20 targets. It
-processed
-9,454,218 read pairs, merged 9,020,354 reads, and reported a median merge rate
+processed 9,454,218 read pairs, merged 9,020,354 reads, and reported a median merge rate
 of 95.375%. Across the run, the pipeline observed 150,046 unique CDR3 sequences
 and wrote 20 final-lead workbooks. Delphi completed successfully for all 20
 targets, with 9,893 rows receiving valid prediction outputs after sequence
@@ -82,8 +81,35 @@ Compact source tables are available in
   <img src="images/miseq121/rarefaction_100nM_samples.png" alt="Rarefaction curves for MiSeq 121 samples selected at 100 nM" width="900">
 </p>
 
+### Delphi score distributions
+
 <p align="center">
   <img src="images/miseq121/delphi_psr_score_distribution.png" alt="Delphi PSR score distributions for MiSeq 121" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/delphi_sec_score_distribution.png" alt="Delphi SEC score distributions for MiSeq 121" width="900">
+</p>
+
+### Representative SLIK2 sequence logos
+
+The all-clone heavy-chain logo is followed by the CDR1, CDR2, and CDR3 logos
+for selected SLIK2 leads.
+
+<p align="center">
+  <img src="images/miseq121/sequence_logo_all_clones_SLIK2_HUMAN_338-580-hFc_Hole-St-Avi_Block215AFFMAT_CHAIN_imgt.png" alt="All-clone heavy-chain sequence logo for the MiSeq 121 SLIK2 target" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/sequence_logo_lead_SLIK2_HUMAN_338-580-hFc_Hole-St-Avi_Block215AFFMAT_CDR1_imgt.png" alt="Lead CDR1 sequence logo for the MiSeq 121 SLIK2 target" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/sequence_logo_lead_SLIK2_HUMAN_338-580-hFc_Hole-St-Avi_Block215AFFMAT_CDR2_imgt.png" alt="Lead CDR2 sequence logo for the MiSeq 121 SLIK2 target" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/sequence_logo_lead_SLIK2_HUMAN_338-580-hFc_Hole-St-Avi_Block215AFFMAT_CDR3_imgt.png" alt="Lead CDR3 sequence logo for the MiSeq 121 SLIK2 target" width="900">
 </p>
 
 The [MiSeq 121 figure catalog](images/miseq121/README.md) links all 107 figures
