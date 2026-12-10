@@ -10,31 +10,6 @@ context, campaign history, and optional Delphi PSR and SEC scores. The final
 workbooks retain frequencies, sequences, flags, and model scores so each
 candidate can be reviewed before ordering.
 
-## MiSeq 121 overview
-
-MiSeq 121 is the current completed VHH production example.
-
-| Measure | MiSeq 121 result |
-| --- | ---: |
-| Samples | 54 |
-| Targets | 20 |
-| Input read pairs | 9,454,218 |
-| Merged reads | 9,020,354 |
-| Median per-sample merge rate | 95.375% |
-| Distinct CDR1 amino-acid sequences | 3,120 |
-| Distinct CDR2 amino-acid sequences | 15,115 |
-| Distinct CDR3 amino-acid sequences | 30,590 |
-| Sample-level unique CDR1 observations | 27,280 |
-| Sample-level unique CDR2 observations | 96,037 |
-| Sample-level unique CDR3 observations | 150,046 |
-| Final-lead workbooks | 20 |
-| Rows with valid Delphi output | 9,893 |
-
-The distinct CDR counts deduplicate amino-acid sequences across all 20
-target-level clone tables. The sample-level values sum unique counts within
-each sample, so a sequence observed in several samples contributes more than
-once.
-
 ## Main workflow
 
 Library selections and any controls are sequenced together. The sample sheet
@@ -80,6 +55,31 @@ The main outputs are:
 - `data_summary.csv` and `ml_summary.csv`, with campaign-level summaries
 - `plots/*.png`, plus `report.html` and optionally `report.pdf`
 - `run_manifest.json`, which records the completed run
+
+## MiSeq 121 overview
+
+MiSeq 121 is the current completed VHH production example.
+
+| Measure | MiSeq 121 result |
+| --- | ---: |
+| Samples | 54 |
+| Targets | 20 |
+| Input read pairs | 9,454,218 |
+| Merged reads | 9,020,354 |
+| Median per-sample merge rate | 95.375% |
+| Distinct CDR1 amino-acid sequences | 3,120 |
+| Distinct CDR2 amino-acid sequences | 15,115 |
+| Distinct CDR3 amino-acid sequences | 30,590 |
+| Sample-level unique CDR1 observations | 27,280 |
+| Sample-level unique CDR2 observations | 96,037 |
+| Sample-level unique CDR3 observations | 150,046 |
+| Final-lead workbooks | 20 |
+| Rows with valid Delphi output | 9,893 |
+
+The distinct CDR counts deduplicate amino-acid sequences across all 20
+target-level clone tables. The sample-level values sum unique counts within
+each sample, so a sequence observed in several samples contributes more than
+once.
 
 ## MiSeq 121 figures
 
