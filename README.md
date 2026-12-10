@@ -97,6 +97,23 @@ Compact source tables are available in
   <img src="images/miseq121/preselected_clone_distribution.png" alt="Pre-selected clone distribution by target for MiSeq 121" width="900">
 </p>
 
+### Representative log2 fold-change plots
+
+These plots compare clone frequency at 4 nM with 20 nM. Green points have a
+Delphi mean score above 0.5.
+
+<p align="center">
+  <img src="images/miseq121/fold_change_SLIK2_HUMAN_338-580-hFc_Hole-St-Avi_Block215AFFMAT_4nM_vs_20nM.png" alt="SLIK2 clone log2 fold change from 20 nM to 4 nM" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/fold_change_DLL4_HUMAN_25-251-hFc_Hole-St-Avi_Block215AFFMAT_4nM_vs_20nM.png" alt="DLL4 clone log2 fold change from 20 nM to 4 nM" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/fold_change_HA-hMRGPRX2_cAV5TSRho_Block218_4nM_vs_20nM.png" alt="MRGPRX2 clone log2 fold change from 20 nM to 4 nM" width="900">
+</p>
+
 ### Representative SLIK2 sequence logos
 
 The all-clone heavy-chain logo is followed by the CDR1, CDR2, and CDR3 logos
