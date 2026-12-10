@@ -10,6 +10,31 @@ context, campaign history, and optional Delphi PSR and SEC scores. The final
 workbooks retain frequencies, sequences, flags, and model scores so each
 candidate can be reviewed before ordering.
 
+## MiSeq 121 overview
+
+MiSeq 121 is the current completed VHH production example.
+
+| Measure | MiSeq 121 result |
+| --- | ---: |
+| Samples | 54 |
+| Targets | 20 |
+| Input read pairs | 9,454,218 |
+| Merged reads | 9,020,354 |
+| Median per-sample merge rate | 95.375% |
+| Distinct CDR1 amino-acid sequences | 3,120 |
+| Distinct CDR2 amino-acid sequences | 15,115 |
+| Distinct CDR3 amino-acid sequences | 30,590 |
+| Sample-level unique CDR1 observations | 27,280 |
+| Sample-level unique CDR2 observations | 96,037 |
+| Sample-level unique CDR3 observations | 150,046 |
+| Final-lead workbooks | 20 |
+| Rows with valid Delphi output | 9,893 |
+
+The distinct CDR counts deduplicate amino-acid sequences across all 20
+target-level clone tables. The sample-level values sum unique counts within
+each sample, so a sequence observed in several samples contributes more than
+once.
+
 ## Main workflow
 
 Library selections and any controls are sequenced together. The sample sheet
@@ -56,15 +81,9 @@ The main outputs are:
 - `plots/*.png`, plus `report.html` and optionally `report.pdf`
 - `run_manifest.json`, which records the completed run
 
-## Latest completed campaign: MiSeq 121
+## MiSeq 121 figures
 
-The project S3 inventory checked on December 10, 2026, listed MiSeq 121 as the
-newest run. The completed VHH analysis covered 54 samples and 20 targets. It
-processed 9,454,218 read pairs, merged 9,020,354 reads, and reported a median merge rate
-of 95.375%. Across the run, the pipeline observed 150,046 unique CDR3 sequences
-and wrote 20 final-lead workbooks. Delphi completed successfully for all 20
-targets, with 9,893 rows receiving valid prediction outputs after sequence
-checks and per-target input limits.
+The figures below come from the completed MiSeq 121 `report.html`.
 
 Compact source tables are available in
 [the MiSeq 121 example directory](example/miseq121/README.md).
