@@ -20,7 +20,7 @@ general:
   base_dir: "/alphafold/combio/software/NGSAbDiscov"
   fastp_path: "/usr/local/lib/NGS_pipeline/annaconda3/bin/fastp"
   mafft_path: "/usr/local/lib/NGS_pipeline/annaconda3/bin/mafft"
-  previous_antibodies_db: "/alphafold/combio/software/NGSAbDiscov/data/All_mAb_20260626_FACS_BLI.xlsx"
+  previous_antibodies_db: "/alphafold/combio/software/NGSAbDiscov/data/All_mAb_20260803_FACS_BLI.xlsx"
   output_folder: "results"
 
 
@@ -46,17 +46,17 @@ libraries:
   fab4:
     library_type: "fab"
     vh_barcodes:
-      VH1-69: "ACCACCCATCCATTCCAAACCTTGACCTGGAGCTTGTCTAACCCAAGAAAT"
-      VH3-23: "GGCAGAAACCCATTCCAAACCCTTACCTGGAGCTTGTCTAACCCAAGACAT"
-      VH4-30-4: "GTAACCAATCCATTCCAAACCCTTACCAGGTGGTTGTCTGATCCAAGACCA"
-      VH5-51: "GATACCCATCCATTCCAAACCCTTACCTGGCATTTGTCTAACCCAACCAAT"
+      VH1-69: "ATTTCTTGGGTTAGACAAGCTCCAGGTCAAGGTTTGGAATGGATGGGTGGT"
+      VH3-23: "ATGTCTTGGGTTAGACAAGCTCCAGGTAAGGGTTTGGAATGGGTTTCTGCC"
+      VH4-30-4: "TGGTCTTGGATCAGACAACCACCTGGTAAGGGTTTGGAATGGATTGGTTAC"
+      VH5-51: "ATTGGTTGGGTTAGACAAATGCCAGGTAAGGGTTTGGAATGGATGGGTATC"
     vl_barcodes:
       VK1-39: "GAGGTGCAGTTG"
       VK3-15: "GAAGTTCAGTTA"
       VK4-1: "GAAGTCCAACTT"
       VK2-28: "GAGGTTCAACTA"
     vh_barcode_region: [0, -1]
-    vl_barcode_region: [-70, -1]
+    vl_barcode_region: [0, 100]
 
   vhh_full:
     library_type: "vhh"
@@ -93,6 +93,13 @@ processing:
   filters_exclude: []        # e.g. ["VHH", "MACS"]
 
   skip_processed: false
+
+amplicon_workflows:
+  alfa_tag:
+    block: "Block216"
+    upstream_primer: "GGTACAATTGGATAAAAGAGAGGCTGCTAGC"
+    downstream_primer: "GACTACAAAGACCACGACGG"
+    output_folder: "results_alfa_tag"
 
 combine:
   # Columns used for grouping in pivot table

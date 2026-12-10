@@ -179,11 +179,45 @@ The cross-target QC distribution was wide. Most samples were near the low end,
 but the maximum reached 37.53%, identifying a sample that warrants review
 before ordering leads.
 
+## Latest completed campaign: MiSeq 121
+
+As of December 10, 2026, MiSeq 121 is the newest run in the project S3 bucket.
+The completed VHH analysis covered 54 samples and 20 targets. It processed
+9,454,218 read pairs, merged 9,020,354 reads, and reported a median merge rate
+of 95.375%. Across the run, the pipeline observed 150,046 unique CDR3 sequences
+and wrote 20 final-lead workbooks. Delphi completed successfully for all 20
+targets, with 9,893 rows receiving valid prediction outputs after sequence
+checks and per-target input limits.
+
+Compact source tables are available in
+[the MiSeq 121 example directory](example/miseq121/README.md).
+
+<p align="center">
+  <img src="images/miseq121/sequencing_depth.png" alt="Raw and merged read counts for the 54 MiSeq 121 samples" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/diversity_by_target_shannon.png" alt="Shannon diversity by target for MiSeq 121" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/rarefaction_100nM_samples.png" alt="Rarefaction curves for MiSeq 121 samples selected at 100 nM" width="900">
+</p>
+
+<p align="center">
+  <img src="images/miseq121/delphi_psr_score_distribution.png" alt="Delphi PSR score distributions for MiSeq 121" width="900">
+</p>
+
+Additional figures in [`images/miseq121`](images/miseq121/) cover SEC
+predictions, unique CDR3 counts by condition, diversity by round, and a
+representative CDR3 sequence logo.
+
 ## Features
 
 - Paired-end FASTQ quality control, filtering, and merging
 - Fab and VHH library definitions with configurable barcode regions
 - Mixed-run validation with one library type per target and block
+- Primer-bounded amino-acid counting for non-antibody inserts such as ALFA tags
 - CDR extraction, ANARCI annotation, clone counting, and frequency calculation
 - Target-level aggregation across rounds and selection conditions
 - Lead ranking with frequency, enrichment, liability, and repeat checks
@@ -225,7 +259,7 @@ these columns:
 | --- | --- |
 | `TubeBarcode` | FASTQ tube or index identifier. FASTQ filenames should start with this value. |
 | `Sample_Name` | Sample identifier in `target__block__round__arm__condition` format. |
-| `library` | Library alias or configured library name, such as `fab`, `vhh`, `standard_fab`, or `vhh_full`. |
+| `library` | Library alias or configured library name, such as `fab`, `fab4`, `vhh`, `standard_fab`, or `vhh_full`. |
 
 Legacy `Sample_ID` and `Description` columns are accepted with a conversion
 warning. A sequencing run may contain both Fab and VHH samples, but every
@@ -284,6 +318,27 @@ python __main__.py check-repeats --config config.yaml --folder results
 python __main__.py ml-prediction --config config.yaml --folder results
 python __main__.py generate-plots --folder results --report-format both
 ```
+
+## Primer-bounded amplicons
+
+Non-antibody inserts should bypass ANARCI, antibody scaffold assignment, repeat
+filtering, and Delphi. The configured `alfa_tag` workflow extracts the insert
+between the two B216 primers, translates in-frame inserts, and reports
+amino-acid counts and frequencies.
+
+```bash
+python __main__.py run-amplicon \
+  --config config.yaml \
+  --sample-sheet /path/to/SampleSheet.xlsx \
+  --fastq-folder /path/to/Fastq \
+  --workflow alfa_tag \
+  --block Block216 \
+  --output-folder results_alfa_tag
+```
+
+The outputs include `amino_acid_frequencies_long.csv`,
+`amino_acid_frequency_matrix.csv`, `amplicon_qc.csv`, and per-sample
+nucleotide and amino-acid tables.
 
 ## Interactive clone review
 

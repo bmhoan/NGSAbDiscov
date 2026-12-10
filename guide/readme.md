@@ -133,7 +133,7 @@ The output folder is created under the MiSeq run folder, beside `Fastq`.
 Example:
 
 ```text
-/alphafold/combio/NGS/NGS_20250727_Miseq115/results_full_miseq115_all_20260727_192136
+/alphafold/combio/NGS/NGS_20261120_Miseq121/results_full_miseq121_vhh_20261123_141148
 ```
 
 ## Long Runs With nohup
@@ -191,10 +191,50 @@ report.html
 run_manifest.json
 ```
 
+## Verified MiSeq 121 run
+
+The MiSeq 121 VHH run completed with the command pattern above and provides the
+latest production example in the repository. Its summary tables report:
+
+```text
+54 samples
+20 targets
+9,454,218 input read pairs
+9,020,354 merged reads
+95.375% median merge rate
+150,046 unique CDR3 sequences
+20 final-lead workbooks
+20 Delphi target runs completed
+```
+
+The repository keeps compact copies of `sample_qc_table.csv`,
+`data_summary.csv`, `ml_summary.csv`, and the diversity summary under
+`example/miseq121/`. Selected figures from the same report are under
+`images/miseq121/`. FASTQs, full clone tables, final workbooks, and the
+embedded HTML report remain on `ipinode1`.
+
 The pipeline also updates the NGS registry:
 
 ```text
 /alphafold/combio/NGS/ngs_registry.jsonl
+```
+
+## Primer-bounded amplicon workflow
+
+Use the `alfa_tag` workflow for B216 ALFA-tag data or other configured
+non-antibody inserts. This path reports translated amino-acid sequences, counts,
+and frequencies without applying antibody CDR or scaffold logic.
+
+```bash
+cd /alphafold/combio/software/NGSAbDiscov
+
+/usr/local/lib/NGS_pipeline/annaconda3/bin/python __main__.py run-amplicon \
+  --config config.yaml \
+  --sample-sheet /path/to/SampleSheet.xlsx \
+  --fastq-folder /path/to/Fastq \
+  --workflow alfa_tag \
+  --block Block216 \
+  --output-folder results_alfa_tag
 ```
 
 ## Clone Selection App
