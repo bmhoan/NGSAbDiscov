@@ -209,9 +209,9 @@ latest production example in the repository. Its summary tables report:
 
 The repository keeps compact copies of `sample_qc_table.csv`,
 `data_summary.csv`, `ml_summary.csv`, and the diversity summary under
-`example/miseq121/`. Selected figures from the same report are under
-`images/miseq121/`. FASTQs, full clone tables, final workbooks, and the
-embedded HTML report remain on `ipinode1`.
+`example/miseq121/`. All 107 figures embedded in the completed report are
+under `images/miseq121/`, with links in its figure catalog. FASTQs, full
+clone tables, final workbooks, and the HTML report remain on `ipinode1`.
 
 The pipeline also updates the NGS registry:
 
