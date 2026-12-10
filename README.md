@@ -91,6 +91,12 @@ Compact source tables are available in
   <img src="images/miseq121/delphi_sec_score_distribution.png" alt="Delphi SEC score distributions for MiSeq 121" width="900">
 </p>
 
+### Pre-selected clone distribution
+
+<p align="center">
+  <img src="images/miseq121/preselected_clone_distribution.png" alt="Pre-selected clone distribution by target for MiSeq 121" width="900">
+</p>
+
 ### Representative SLIK2 sequence logos
 
 The all-clone heavy-chain logo is followed by the CDR1, CDR2, and CDR3 logos
