@@ -74,6 +74,38 @@ def process(config, sample_sheet, fastq_folder, output_folder, check_repeats, li
         _handle_input_error(exc)
 
 
+@cli.command("run-amplicon")
+@click.option("--config", "-c", default="config.yaml", help="Path to config YAML")
+@click.option("--sample-sheet", required=True, help="Path to sample sheet Excel")
+@click.option("--fastq-folder", required=True, help="Path to FASTQ folder")
+@click.option("--workflow", required=True, help="Configured amplicon workflow name")
+@click.option("--block", default=None, help="Sample-sheet block to process; overrides workflow config")
+@click.option("--output-folder", default=None, help="Output folder name under the MiSeq run folder")
+def run_amplicon(config, sample_sheet, fastq_folder, workflow, block, output_folder):
+    """Extract and quantify primer-bounded non-antibody amplicons."""
+    try:
+        cfg = _load_config(config)
+        from pipeline.amplicon_extract import run_amplicon_workflow
+
+        output_dir = run_amplicon_workflow(
+            cfg,
+            Path(sample_sheet),
+            Path(fastq_folder),
+            workflow_name=workflow,
+            output_folder=output_folder,
+            block=block,
+        )
+    except Exception as exc:
+        _handle_input_error(exc)
+    click.echo("Amplicon workflow complete")
+    click.echo(f"Results in: {output_dir}")
+    click.echo("  amino_acid_frequencies_long.csv")
+    click.echo("  amino_acid_frequency_matrix.csv")
+    click.echo("  amplicon_qc.csv")
+    click.echo("  per_sample/*_aa_frequencies.csv")
+    click.echo("  per_sample/*_nt_variants.csv")
+
+
 @cli.command()
 @click.option("--config", "-c", default="config.yaml", help="Path to config YAML")
 @click.option("--folder", required=True, help="Results folder containing per-sample files")

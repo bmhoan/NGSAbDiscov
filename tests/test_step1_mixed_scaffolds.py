@@ -87,6 +87,26 @@ def test_fab_aliases_use_standard_fab_and_fab4_remains_separate():
     assert config["libraries"]["fab4"]["library_type"] == "fab"
 
 
+def test_fab4_config_calls_read_oriented_vh_and_early_vl_barcodes():
+    config = load_config("config.yaml")
+    settings = _scaffold_settings_for_library(config, "fab4")
+    vh_name, vh_barcode = next(iter(settings["vh_barcodes"].items()))
+    vl_name, vl_barcode = next(iter(settings["vl_barcodes"].items()))
+    sequence = f"{vl_barcode}AAAA{vh_barcode}"
+
+    result = find_vh_vl(
+        pd.DataFrame({"nt": [sequence]}),
+        settings["vh_barcodes"],
+        settings["vl_barcodes"],
+        vh_barcode_region=settings["vh_region"],
+        vl_barcode_region=settings["vl_region"],
+    )
+
+    assert settings["vl_region"] == (0, 100)
+    assert result.loc[0, "vh_scaffold"] == vh_name
+    assert result.loc[0, "vl_scaffold"] == vl_name
+
+
 def test_anarci_cdr3_is_primary_and_manual_is_retained_for_audit():
     df = pd.DataFrame(
         {
